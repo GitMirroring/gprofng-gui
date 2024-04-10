@@ -131,7 +131,7 @@ The Default Views
 * Disassembly::        Shows the metrics at the instruction level.
 * Experiments::        An overview of the experiments loaded.
 * Flame Graph::        A compact representation of the call tree.
-* Function View::      An overview where the time has been spent.
+* Functions::          A function level overview where the time has been spent.
 * Processes::          Shows a list of the processes and their metrics.
 * Source/Disassembly:: Split window source and disassembly view.
 * Threads::            Show a list of the threads and their metrics.
@@ -316,7 +316,7 @@ $ gprofng display gui experiment_1.er
 The GUI main window will be displayed.  This includes a summary of the
 experiments loaded.
 
-Loading multiple experiments is very similar. Simply add the experiments
+Loading multiple experiments is very similar.  Simply add the experiments
 on the command line.
 @IndexSubentry{Options,  @code{-c}}
 @cindex Comparison mode
@@ -332,7 +332,7 @@ relative to this reference:
 @verbatim
 $ gprofng display gui -c experiment_1.er experiment_2.er
 @end verbatim
-@end smallexample 
+@end smallexample
 @end cartouche
 
 Alternatively, the GUI may be started without experiments.  This will cause
@@ -477,7 +477,7 @@ In this chapter we list and briefly describe the default set of views.
 @node    Callers-Callees
 @section Callers-Callees
 @c ----------------------------------------------------------------------------
-@cindex Callers-callees
+@IndexSubentry{Views, Callers-callees}
 
 This view shows the calling relationships between the functions executed,
 along with the performance metrics.
@@ -494,7 +494,7 @@ details of the function selected.
 @node    Call Tree
 @section Call Tree
 @c ----------------------------------------------------------------------------
-@cindex Call tree
+@IndexSubentry{Views, Call tree}
 
 This view displays a dynamic call graph of the program as a tree.  It is
 useful to see the details of branches in the call tree
@@ -522,7 +522,7 @@ In this menu, predefined filters are available to narrow down the view.
 @node    Disassembly
 @section Disassembly
 @c ----------------------------------------------------------------------------
-@cindex Disassembly
+@IndexSubentry{Views, Disassembly}
 
 The instructions for the selected function are shown.  The metrics that have
 been measured are displayed to the left.  The source line number where an
@@ -532,7 +532,7 @@ instruction originates from is shown in square brackets.
 @node    Experiments
 @section Experiments
 @c ----------------------------------------------------------------------------
-@cindex Experiments
+@IndexSubentry{Views, Experiments}
 
 This view displays more details on the experiment(s) and the load objects
 that have been used.
@@ -548,7 +548,7 @@ on the @CollectApp{} tool.
 @node    Flame Graph
 @section Flame Graph
 @c ----------------------------------------------------------------------------
-@cindex Flame graph
+@IndexSubentry{Views, Flame graph}
 
 The flame graph is a compact graphical representation of the call tree.  The
 call stacks are organized vertically.  Frames
@@ -559,10 +559,10 @@ with filters and navigation controls.
 The zoom function at the top may be used to zoom in, or out.
 
 @c -- A new node --------------------------------------------------------------
-@node    Function View
-@section Function View
+@node    Functions
+@section Functions
 @c ----------------------------------------------------------------------------
-@cindex Function view
+@IndexSubentry{Views, Functions}
 
 @IndexSubentry{Function View, Function overview}
 One common view to explore is the function overview.  By selecting the
@@ -604,7 +604,7 @@ performance metric(s).
 @node    Processes
 @section Processes
 @c ----------------------------------------------------------------------------
-@cindex Processes
+@IndexSubentry{Views, Processes}
 
 This view shows a list of processes that were created by the application,
 along with their metrics.
@@ -623,7 +623,7 @@ the @samp{Settings} dialog, those metrics are also displayed.
 @node    Source/Disassembly
 @section Source/Disassembly
 @c ----------------------------------------------------------------------------
-@cindex Source/disassembly
+@IndexSubentry{Views, Source/disassembly}
 
 This shows two windows, each with their own scrollbar.  The top window
 shows the source code, annotated with the values for the metrics selected.
@@ -634,11 +634,11 @@ In both cases, the expensive parts are highlighted.
 @node    Threads
 @section Threads
 @c ----------------------------------------------------------------------------
-@cindex Threads
+@IndexSubentry{Views, Threads}
 
 This view shows a list of the threads that have been created together with
 their metrics.  The threads are represented by a process plus thread pair and
-show the Total CPU time. 
+show the Total CPU time.
 Other metrics might also be displayed if the metrics are present in
 the loaded experiments.
 The filter button may be used to filter the data shown.
@@ -647,7 +647,7 @@ The filter button may be used to filter the data shown.
 @node    Timeline
 @section Timeline
 @c ----------------------------------------------------------------------------
-@cindex Timeline
+@IndexSubentry{Views, Timeline}
 
 The timeline view is shown by selecting @samp{Timeline} in the panel on the
 lefthandside.  This displays the color coded dynamic behavior of the
@@ -664,13 +664,13 @@ For example, a bright green color means the OS is in user mode.
 This data
 is sampled every second and each block represents one second of execution.
 By clicking on such a block in the top level bar, a legend is shown, plus
-a summary with the metrics and states for the selected block. 
+a summary with the metrics and states for the selected block.
 
 The horizontal bar with the OS overview is followed by a bar for each thread
 that has been created when the program was running.  Every function in the
 application has been assigned a
 unique color.  What is shown in these bars is the color coded
-representation of the dynamic behaviour of the application.  These 
+representation of the dynamic behaviour of the application.  These
 vertical call stacks show all the functions that were executed by the
 top level function.
 In case no
@@ -683,7 +683,7 @@ is selected.  On the righthand side, details at this point are displayed.
 For example, if a thread was selected, the thread and CPU IDs are displayed.
 Below this information, the call stack is shown.  Double clicking on a
 function in this list transfers the view to the source level view.
-To return to the timeline, click on the green arrow in the @samp{Views} 
+To return to the timeline, click on the green arrow in the @samp{Views}
 tab in the panel on the left hand side.
 
 For a given point in time selected, the orange arrows shown at the top
@@ -738,11 +738,11 @@ selecting @samp{CPU}, the view is adjusted to show which CPU(s) have been
 used.
 
 @IndexSubentry{Timeline, Change stack colors}
-Another feature that can be customized are the colors used for the call
+Another feature that can be customized is the colors used for the call
 stacks.
 The top bar has an icon with three small colored circles that opens a new
 window titled @samp{Function Colors}.
-This window allows to change the colors of selected, or all of the,
+This window allows the user to change the colors of selected, or all of the,
 functions.
 
 One use for this is to select a light color, gray say, for all functions and
@@ -757,17 +757,17 @@ time.
 
 @IndexSubentry{Timeline, Filters}
 Filters provide a way to focus on a particular area of interest.  For example,
-by selecting one or more threads, or to restrict the view to a specific window
+to select one or more threads, or to restrict the view to a specific window
 in time, or a combination of these two.
 
 The top level @samp{Tools} menu includes an entry for filters.  Alternatively,
-the icon of a funnel can be used to access the filter part directly.
+the icon of a funnel can be used to directly access the filter part.
 Several filters have been preprogrammed and these can be used repeatedly to
 combine the various filters.
 
 @IndexSubentry{Timeline, Customize filters}
 Use entry @samp{Additional Filters} to go to @samp{Advanced Custom Filter}.
-Under this menu, completely customized filters can be defined and applied.
+Under this menu, customized filters can be defined and applied.
 
 Note that a filter action can be undone and existing filters can be removed.
 
@@ -775,6 +775,7 @@ Note that a filter action can be undone and existing filters can be removed.
 @node    More @dots{}
 @section More @dots{}
 @c ----------------------------------------------------------------------------
+@IndexSubentry{Views, More}
 
 Several other views are available.  Through this view, they can be enabled,
 or already visible views may be disabled.
