@@ -1,0 +1,348 @@
+@c -- A new node --------------------------------------------------------------
+@node    Prerequisites
+@chapter Prerequisites
+@c ----------------------------------------------------------------------------
+@cindex Prerequisites
+
+@c -- A new node --------------------------------------------------------------
+@node    Build Requirements
+@section Build Requirements
+@c ----------------------------------------------------------------------------
+
+The GUI is a Java application.  In order to build it, the @code{javac}
+Java compiler and developer classes are needed.  The compiler reads the
+source files for the GUI and compiles them into bytecode class files.
+
+For this, the @code{java-devel} package needs to be installed in order
+to build and execute the GUI.  The minimum Java version required is 8.
+
+If the git repository is used to build and install the GUI, the
+@command{autoconf}
+and @command{automake} tools need to be installed.  This is @emph{not} needed
+when using the tar file.
+
+@c -- A new node --------------------------------------------------------------
+@node    Runtime Requirements
+@section Runtime Requirements
+@c ----------------------------------------------------------------------------
+
+The GUI utilizes the Java Swing framework, and needs the X Window System
+(@samp{X11}, or simply @samp{X}).
+It is commonly available for Linux systems, but may not be installed by
+default.  Please make sure that it is installed before using the GUI.
+
+There are two common scenarios regarding accessing a system remotely
+(e.g. a cloud instance) where the GUI is to be executed:
+
+@itemize
+
+@item
+If @command{ssh} is used to access the remote system, make sure to have
+the correct access permissions and to set environment variable
+@code{DISPLAY} accordingly.
+
+@item
+If a remote desktop like @command{vnc} is used, the GUI can be executed
+from within this desktop.  No additional settings are needed.
+
+@end itemize
+
+Since the GUI uses some of the tools that come with the core part of
+@code{gprofng}, it is necessary to also install this tool.  Make sure to
+include these tools in the search path as set with environment variable
+@code{PATH}.
+
+@c -- A new node --------------------------------------------------------------
+@node    How to Install the GUI
+@chapter How to Install the GUI
+@c ----------------------------------------------------------------------------
+@IndexSubentry{Installation, Getting ready}
+
+The GUI can be built and installed from the Java source.  The source code is
+available as a tar file, and as a git repository.  A tar file based
+installation has the advantage that tools like @command{autoconf} and
+@command{automake} have already been applied.  With an installation from the
+repository, these tools are used and therefore need to be installed.
+
+@noindent
+Below we explain how
+to get the source and build, as well as install, the GUI.
+
+@c -- A new node --------------------------------------------------------------
+@node    Prepare the Build from the Tar File
+@section Prepare the Build from the Tar File
+@c ----------------------------------------------------------------------------
+@IndexSubentry{Installation, Use the tar file}
+
+In general it is recommended to use the most recent version, but there
+may be a reason to use an older release.
+This is why various releases of the GUI are available on
+@url{https://ftp.gnu.org/gnu/gprofng-gui, the GNU ftp site}.
+The files have been compressed and are available in different formats.
+From this web site, the code may be downloaded directly.  Alternatively, the
+@command{wget} command can be used to download the tar file from the
+command line.
+
+To build the gprofng GUI from a released tar file, get your copy of the
+tar file first.  In the example below we assume that version @code{1.1}
+has been selected, but the process is identical for other versions.
+
+@noindent
+Below we show how the @command{wget} command can be used to download a specific
+version.  Below this, we show the output for a specific release.
+For lay-out reasons it has been slightly shortened and modified.
+
+@cartouche
+@smallexample
+$ wget https://ftp.gnu.org/gnu/gprofng-gui/gprofng-gui-1.1.tar.gz
+@end smallexample
+@end cartouche
+
+@smallexample
+@verbatim
+wget https://ftp.gnu.org/gnu/gprofng-gui/gprofng-gui-1.1.tar.gz
+--2024-03-19  https://ftp.gnu.org/gnu/gprofng-gui/gprofng-gui-1.1.tar.gz
+       ...
+Proxy request sent, awaiting response... 200 OK
+Length: 1576556 (1.5M) [application/x-gzip]
+Saving to: 'gprofng-gui-1.1.tar.gz'
+
+gprofng-gui-1.1.tar.gz   100%[========================>] 1.50M 2.00MB/s in 0.8s
+
+2024-03-19 (2.00 MB/s) - 'gprofng-gui-1.1.tar.gz' saved [1576556/1576556]
+@end verbatim
+@end smallexample
+
+The next step is to unpack the compressed tar file and go into the
+newly created directory with the name @file{gprofng-gui-1.1}.
+Make sure that the target directory name, @file{gprofng-gui-1.1} in
+this example, does not exist already.  If so, remove it first.
+
+@noindent
+Unpack the tar file:
+
+@cartouche
+@smallexample
+$ tar xzvf gprofng-gui-1.1.tar.gz
+@end smallexample
+@end cartouche
+
+@noindent
+This is sample output from the command:
+
+@smallexample
+@verbatim
+gprofng-gui-1.1/
+gprofng-gui-1.1/compile
+gprofng-gui-1.1/ChangeLog
+...
+gprofng-gui-1.1/gp-display-gui.1
+gprofng-gui-1.1/gprofng-gui.sh
+@end verbatim
+@end smallexample
+
+@noindent
+Next, go into the newly created directory:
+
+@cartouche
+@smallexample
+@verbatim
+$ cd gprofng-gui-1.1
+@end verbatim
+@end smallexample
+@end cartouche
+
+This directory with the name @file{gprofng-gui-1.1} has everything needed
+to build and install the GUI.
+@xref{Build and Install from Source} how to proceed next.
+
+@c -- A new node --------------------------------------------------------------
+@node    Prepare the Build from the Git Repository
+@section Prepare the Build from the Git Repository
+@c ----------------------------------------------------------------------------
+@IndexSubentry{Installation, Use the git repository}
+
+The development git repository contains the most recent version of the GUI.
+If this
+@IndexSubentry{Installation, @command{autoconf}}
+is used to build and installed the GUI, make sure that the @command{autoconf}
+@IndexSubentry{Installation, @command{automake}}
+and @command{automake} tools are installed and in the search path.
+
+
+Before cloning the
+git repository, make
+sure that a directory with the name @file{gprofng-gui} does not
+exist.  If so, the clone command fails with an error message.
+The next step is to clone the git repository:
+
+@cartouche
+@smallexample
+@verbatim
+$ git clone https://git.savannah.gnu.org/git/gprofng-gui.git
+@end verbatim
+@end smallexample
+@end cartouche
+
+@noindent
+There should be diagnostic messages similar to what is shown below:
+
+@cartouche
+@smallexample
+@verbatim
+Cloning into 'gprofng-gui'...
+remote: Counting objects: 1334, done.
+remote: Compressing objects: 100% (605/605), done.
+remote: Total 1334 (delta 777), reused 1222 (delta 696)
+Receiving objects: 100% (1334/1334), 1.77 MiB | 4.29 MiB/s, done.
+Resolving deltas: 100% (777/777), done.
+@end verbatim
+@end smallexample
+@end cartouche
+
+@noindent
+The clone command succeeded and the newly created @file{gprofng-gui}
+directory should be present.  The @command{ls} command may be used
+to verify this:
+
+@cartouche
+@smallexample
+@verbatim
+$ ls
+gprofng-gui
+@end verbatim
+@end smallexample
+@end cartouche
+
+Go into this directory and execute the @command{autoreconf} command:
+
+@cartouche
+@smallexample
+@verbatim
+$ cd gprofng-gui
+$ autoreconf -i -f
+@end verbatim
+@end smallexample
+@end cartouche
+
+@noindent
+The output from this command should be similar to this:
+
+@cartouche
+@smallexample
+@verbatim
+configure.ac:18: installing './compile'
+configure.ac:17: installing './install-sh'
+configure.ac:17: installing './missing'
+Makefile.am: installing './INSTALL'
+@end verbatim
+@end smallexample
+@end cartouche
+
+We are now ready to build and install the GUI.
+@xref{Build and Install from Source} how to proceed next.
+
+@c -- A new node --------------------------------------------------------------
+@node    Build and Install from Source
+@section Build and Install from Source
+@c ----------------------------------------------------------------------------
+@IndexSubentry{Installation, Build from source}
+
+Whether the sources originate from a tar file, or a git repository, the steps
+to build and install the code are the same.  They are covered in this section.
+
+By default, the GUI related files are installed in @file{/usr/local}, but
+through the @code{--prefix} option, this can be changed.
+
+As a first step, a build location needs to be selected.  This is the
+directory where, among other files, the generated files like the Java classes
+and jar files will be placed.
+
+Before the code can be built, a configuration step is needed.  This is
+handled by the @code{configure} tool that comes with the distribution.  This
+is also where an alternate location for the installation needs to be
+specified.
+
+In the example below, it is assumed that the current directory is
+at the same level as where the source directory is located.  This is where
+we create the build directory.  It is called @file{build} in this
+example, but any other name may be chosen.
+
+In the next step, the @command{configure} tool is used to set up the
+configuration details.
+@emph{This tool is located in the source directory}, but is executed
+from the build directory.
+
+By default, the necessary files will be installed in @file{/usr/local}.
+In the example the @code{--prefix} option is used to change this and
+set the installation directory to
+@file{/home/demo/gui-install}.  This is where the files needed to
+execute the @command{gprofng display gui} command will be installed.
+Make sure to set the correct permissions such that the installation
+process is allowed to write to directory @file{/home/demo}.
+
+As an example, below it is assumed that a tar file with version
+@code{1.1} has been used.
+The following commands create the build directory and configure the
+settings:
+
+@cartouche
+@smallexample
+@verbatim
+$ mkdir build
+$ cd build
+$ ../gprofng-gui-1.1/configure --prefix=/home/demo/gui-install
+@end verbatim
+@end smallexample
+@end cartouche
+
+The command for the git repository is nearly identical.  The only
+difference is that the @command{configure} tool is executed from
+directory @file{gprofng-gui}:
+
+@cartouche
+@smallexample
+@verbatim
+$ ../gprofng-gui/configure --prefix=/home/demo/gui-install
+@end verbatim
+@end smallexample
+@end cartouche
+
+The @command{configure} command prints messages on the screen, but
+also produces a @file{config.log} file.  It is strongly recommended
+to check this file to make sure the configuration phase was successful.
+Any error should be resolved and warnings need to be checked.
+If there are no errors and warnings, the next step is to build the
+code using the @command{make} command.
+
+If the build has been successful, the next thing to do is to
+use the @command{make install} command to install the files.
+Make sure that the correct write permissions are set on the
+installation
+directory, or use the @command{sudo} command when executing
+@command{make install}:
+
+@cartouche
+@smallexample
+@verbatim
+$ make
+$ make install
+@end verbatim
+@end smallexample
+@end cartouche
+
+The very last steps are to make sure that the @code{bin}
+directory in the installation directory is in the search
+path as set through the @code{PATH} environment variable
+and to adjust variable @code{MANPATH} to include the
+man page for the GUI.
+For example @file{/home/demo/gui-install/bin}.
+
+@cartouche
+@smallexample
+@verbatim
+$ export PATH=/home/demo/gui-install/bin:$PATH
+$ export MANPATH=/home/demo/gui-install/share/man:$MANPATH
+@end verbatim
+@end smallexample
+@end cartouche

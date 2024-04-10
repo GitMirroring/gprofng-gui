@@ -1,0 +1,802 @@
+\input texinfo @c -*-texinfo-*-
+
+@c ----------------------------------------------------------------------------
+@c This is the Texinfo source file for the GPROFNG manual.  This manual
+@c includes the man pages for the various tools.
+@c
+@c Author: Ruud van der Pas
+@c ----------------------------------------------------------------------------
+
+@c %**start of header
+
+@c -- @set OLDOC
+@c -- @set UPSTREAM
+@set UPSTREAM
+
+@setfilename gp-gui.info
+@settitle The GNU gprofng GUI
+
+@c -- Set the indent for the @example command to 1 space, not 5 ---------------
+@exampleindent 1
+
+@paragraphindent 3
+
+@c %**end of header
+
+@c -- Start a new chapter on a new, odd numbered, page ------------------------
+@c -- @setchapternewpage odd
+@c -- Start new chapters on new pages and to format page headers for
+@c -- single-sided printing.
+@c -- @setchapternewpage on
+@setchapternewpage odd
+
+@c -- Merge all index entries into the Concepts Index -------------------------
+@syncodeindex fn cp
+@syncodeindex ky cp
+@syncodeindex pg cp
+@syncodeindex vr cp
+
+@c -- Macros specific to gprofng ----------------------------------------------
+@include gp-macros.texi
+
+@c -- Get the version information ---------------------------------------------
+@include version-gui-ug.texi
+
+@c -- Entry for the Info dir structure ----------------------------------------
+@ifnottex
+@dircategory Software development
+@direntry
+* gprofng-gui: (gprofng-gui).  The GNU gprofng Graphical User Interface
+@end direntry
+@end ifnottex
+
+@c -- Copyright stuff ---------------------------------------------------------
+@copying
+This document is the manual for the GNU gprofng Graphical User Interface,
+last updated @value{UPDATED}.
+
+Copyright @copyright{} 2024 Free Software Foundation, Inc.
+
+@c -- @quotation
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License,
+Version 1.3 or any later version published by the Free Software
+Foundation; with no Invariant Sections, with no Front-Cover texts,
+and with no Back-Cover Texts.  A copy of the license is included in the
+section entitled ``GNU Free Documentation License.''
+
+@c -- @end quotation
+@end copying
+
+@finalout
+@smallbook
+
+@c -- Define the title page ---------------------------------------------------
+@titlepage
+@title The GNU gprofng GUI
+@subtitle The graphical user interface for gprofng
+@subtitle version @value{VERSION} (last updated @value{UPDATED})
+@author Ruud van der Pas
+@page
+@vskip 0pt plus 1filll
+@insertcopying
+@end titlepage
+
+@c -- Generate the Table of Contents ------------------------------------------
+@contents
+
+@c -- The Top node ------------------------------------------------------------
+@c Should contain a short summary, copying permissions and a master menu.
+@c ----------------------------------------------------------------------------
+@ifnottex
+@node Top
+@top  GNU gprofng GUI
+
+@insertcopying
+@end ifnottex
+
+@ifinfo
+@c -- The menu entries --------------------------------------------------------
+
+@menu
+* Introduction::             About this manual.
+* Overview::                 A brief overview of the GUI.
+* Prerequisites::            What is required to install and use the GUI.
+* How to Install the GUI::   Build and install the GUI.
+* Getting Started::          How get started with the GUI.
+* Create an Experiment::     Set up and run a performance experiment.
+* The Default Views::        The default views into the data.
+* The Additional Views::     The non-default views that are available.
+* The gprofng GUI Man Page:: The man page for the gprofng GUI.
+* Index::                    The index.
+
+@detailmenu
+
+--- The Detailed Node Listing ---
+
+Introduction
+
+Overview
+
+Prerequisites
+
+How to Install the GUI
+
+Getting Started
+
+The Default Views
+
+* Callers-Callees::    The calling relationships between the functions.
+* Call Tree::          A graphical representation of the call structure.
+* Disassembly::        Shows the metrics at the instruction level.
+* Experiments::        An overview of the experiments loaded.
+* Flame Graph::        A compact representation of the call tree.
+* Function View::      An overview where the time has been spent.
+* Processes::          Shows a list of the processes and their metrics.
+* Source/Disassembly:: Split window source and disassembly view.
+* Threads::            Show a list of the threads and their metrics.
+* Timeline::           A graphical representation of the program behaviour.
+* More @dots{}::       Enable or disable views.
+
+The Additional Views
+
+* CPUs::           The CPUs used while executing the application, plus metrics.
+* Datasize::       Show data statistics for Heap and I/O tracing.
+* Duration::       Show durations for Heap, I/O and Synchronization tracing.
+* Experiment IDs:: List of processes created and metrics collected.
+* GCEvents::       List of Garbage Collection events.
+* Lines::          A sorted view with the source lines and their metric values.
+* PCs::            A sorted view with the Program Counters and their metrics.
+* Samples::        Show the samples plus the total CPU time.
+* Seconds::        Show the seconds plus the total CPU time.
+* Source::         Source listing with the metrics to the left of the lines.
+* Statistics::     Execution statistics for the application.
+
+The gprofng GUI Man Page
+
+@c -- Index
+
+@end detailmenu
+@end menu
+@end ifinfo
+
+@c -- A new node --------------------------------------------------------------
+@node    Introduction
+@chapter Introduction
+@c ----------------------------------------------------------------------------
+The gprofng GUI is GNU project.  It is a graphical tool to create, view, or
+both create as well as view, gprofng performance experiments.
+All the information about this project can be found at
+@url{https://savannah.gnu.org/projects/gprofng-gui, the gprofng GUI home page}.
+
+This tool, hereafter also referred to as ``the GUI'', provides multiple views
+into the data.  While some views are similar to what is shown with the command
+line tools, there are also features that are unique to the GUI.
+Examples are the Timeline and Flame Chart.
+
+The experiments do not need to be created with the GUI though.  Experiments
+generated using the @command{gprofng collect app} tool may also be analyzed
+and combined with experiments generated from within the GUI.
+
+In the remainder of this user guide, we first cover what is required in order
+to install and use the GUI.  This is followed by a chapter how to invoke the
+GUI and load an experiment for subsequent analysis.  The features and how
+to use them are the topics of the remainder of this guide.
+
+@c -- A new node --------------------------------------------------------------
+@node    Overview
+@chapter Overview
+@c ----------------------------------------------------------------------------
+@noindent
+Before we cover this tool in quite some detail, we start with a brief overview
+of the main features of the GUI:
+
+@itemize @bullet
+
+@item
+One or more experiments created with the GUI, or through the
+@CollectApp{} tool, may be loaded into the GUI and analyzed.
+
+Within the GUI, experiments may be dropped, or additional experiments can
+be added by loading them into the GUI.
+
+@item
+Many of the GUI settings are customizable and preferences may be saved
+in a configuration file that is read upon starting the GUI.
+
+@item
+@cindex Aggregation mode
+If multiple experiments have been loaded, the data is aggregated by default,
+@cindex Comparison mode
+but the user can change this to instead compare the data.  In this mode, the
+results are compared against the reference experiment, which is the first
+experiment loaded.  The reference experiment can be changed by modifying
+the order of the experiments on the command line, or within the GUI.
+
+Alternatively, the @code{-c} option may be used to start the GUI in
+comparison mode.
+
+@item
+All the views available through various @DisplayText{} commands are supported.
+A subset of these commands is avaible through entries in the sidebar.  The
+user can modify (and save) what is shown in the sidebar, but all features
+are available regardless of this.
+
+@item
+Through filters, the user may zoom in on an area of interest.
+
+@end itemize
+
+@c -- A new node --------------------------------------------------------------
+@c -- @node    Prerequisites
+@c -- @chapter Prerequisites
+@c ----------------------------------------------------------------------------
+@c -- @cindex Prerequisites
+@c -- The GUI is a Java application.  In order to use it, Java needs to be installed
+@c -- on the system used to execute the GUI.  The minimum Java version required is 8.
+
+@c -- The GUI utilizes the Java Swing framework and needs the X Window System
+@c -- (@samp{X11}, or simply @samp{X}).  It is
+@c -- commonly available for Linux systems, but may not be installed by default.
+@c -- Please make sure to install this before using the GUI.
+
+@c -- Since the GUI uses some of the tools that come with the core part of
+@c -- @code{gprofng}, it is necessary to also install this tool.  Make sure to
+@c -- include these tools in the search path as set with environment variable
+@c -- @code{PATH}.
+
+@c -- A new node --------------------------------------------------------------
+@c -- @node    How to Install the GUI
+@c -- @chapter How to Install the GUI
+@c ----------------------------------------------------------------------------
+@c -- @cindex Install the GUI
+
+@c -- @include gp-install-gui-rpm.texi
+
+@c -- @include gp-install-gui-src.texi
+
+@ifset OLDOC
+@include gp-install-gui-rpm.texi
+@end ifset
+
+@ifset UPSTREAM
+@include gp-install-gui-src.texi
+@end ifset
+
+@IndexSubentry{Installation, Verify the installation}
+
+To verify that the GUI has been installed successfully, use the
+following command:
+
+@cartouche
+@smallexample
+$ gprofng display gui --version
+@end smallexample
+@end cartouche
+
+@noindent
+If the installation has been successful, a diagnostic message is printed.
+
+@c -- A new node --------------------------------------------------------------
+@node    Getting Started
+@chapter Getting Started
+@c ----------------------------------------------------------------------------
+@cindex Getting started
+In this chapter the steps needed to start the GUI, load an experiment, and
+use some of the menus to provide a first view into the performance data,
+are explained.  This is sufficient to get started.  In subsequent chapters,
+more details on the features and the results displayed are prodvided.
+
+
+@c -- A new node --------------------------------------------------------------
+@node    Start the GUI
+@section Start the GUI
+@c ----------------------------------------------------------------------------
+@cindex Start the GUI
+
+The details of the usage information and an overview of the options supported,
+can be found in the man page for the GUI.
+For convenience a brief description is provided here.  For more details
+@xref{The gprofng GUI Man Page}.
+
+The GUI is invoked through the @command{gprofng display gui} command.  Among
+other things, one or more experiments can be included on the command line.
+All experiments listed will be opened and loaded into the GUI.
+For example, this command starts the GUI and loads an experiment called
+@file{experiment_1.er}:
+
+@cartouche
+@smallexample
+@verbatim
+$ gprofng display gui experiment_1.er
+@end verbatim
+@end smallexample
+@end cartouche
+
+The GUI main window will be displayed.  This includes a summary of the
+experiments loaded.
+
+Loading multiple experiments is very similar. Simply add the experiments
+on the command line.
+@IndexSubentry{Options,  @code{-c}}
+@cindex Comparison mode
+By default, the data shown is aggregated across all the experiments that
+have been loaded, but with the
+@code{-c} option, the GUI starts up in comparison mode.  For example, this
+command loads two experiments in comparison mode, where the first experiment
+is used as the reference.  The data in the second experiment will be shown
+relative to this reference:
+
+@cartouche
+@smallexample
+@verbatim
+$ gprofng display gui -c experiment_1.er experiment_2.er
+@end verbatim
+@end smallexample 
+@end cartouche
+
+Alternatively, the GUI may be started without experiments.  This will cause
+a window to appear that shows previously loaded experiments.  If none have
+been loaded in the past, the list is empty.
+
+Once the GUI is running and one or more experiments have been loaded, it is
+possible to remove or add experiments from within the GUI.
+@cindex Toggle the mode
+Under the @samp{File} menu, there are entries to manage the experiments.
+For example to load, or remove, one or more experiments, but also to
+toggle the mode from aggregation to comparison, and viceversa.
+
+If menu entry @samp{Aggregate Experiments @dots{}} is selected, a list with
+the currently loaded experiments is shown.  This list may be modified by
+adding, or removing experiments.  The comparison mode is enabled by
+selecting @samp{Compare Experiments @dots{}}.  In this menu, the experiments
+loaded can be modified.  The reference experiment may also be changed here.
+
+@c --  @image{images/gp-gui-opening-screen,,150pt,"opening screen"}
+@c -- @ifhtml
+@c -- @center @image{images/gp-gui-opening-screen-scaled,10pt,50pt,"opening"}
+@c -- @center @image{images/gp-gui-opening-screen-scaled,,,"image of opening screen"}
+@c -- @end ifhtml
+
+@c -- @ifnothtml
+@c -- @center @image{images/gp-gui-opening-screen-scaled,,150pt,"image of opening screen"}
+@c -- @center @image{images/gp-gui-opening-screen-scaled,,150pt,"image of opening screen"}
+@c -- @end ifnothtml
+
+@c -- A new node --------------------------------------------------------------
+@node    The Initial Screen
+@section The Initial Screen
+@c ----------------------------------------------------------------------------
+@cindex Initial Screen
+
+This is the screen that is shown when the GUI is started.
+The top bar shows the menus that are available.  Below this, there are icons
+that represent shortcuts to specific features.  For example, adding or
+removing filters is activated by clicking on the funnel icon.  Tooltips
+provide a brief description of each icon.
+
+This is followed by a window with a dashboard overview of the experiment(s)
+loaded.
+
+The top panel is titled @samp{Experiment(s)}, and shows a summary of the
+experiment(s).  By clicking on the little black arrow, more information is
+displayed.
+
+This info panel is followed by a second panel titled @samp{Metrics} that
+provides a summary of the metrics collected.  This includes the duration
+of the experiment, or the maximum duration if multiple experiments have
+been loaded, and the aggregated CPU time.  In case hardware events have
+been collected, the total values will be displayed here too.
+
+The third panel, @samp{Metrics Preview}, shows how the metrics will look
+in the data views.
+
+The metrics that are displayed can also be configured.  There is a menu
+entry called @samp{Metrics} at the top that is a shortcut to one of the
+settings.  If selected, it shows a table with the metrics that should
+be enabled, or disabled.
+
+@IndexSubentry{Overview Window, Default views}
+The panel on the left hand side lists the various views that are available.
+For example there is a @samp{Functions} view that provides a function
+overview, or the
+@samp{Timeline} to get a color coded execution overview of the
+application.
+
+This panel also has a very useful entry at the very top.  It
+is titled @samp{Views}
+and through green colored navigation errors, one can go back and forth between
+views that have been selected earlier.
+
+@IndexSubentry{Overview Window, Enable views}
+It is important to note that by default the list with the views shows a
+subset of the available views only.
+By clicking on the last entry (@samp{More @dots{}}), additional views
+may be enabled, or disabled, by clicking on the checkbox to the left of the
+view.
+
+The view(s) selected will be added to the list on the left.  The (updated)
+list will be stored transparently as part of the settings for the experiment.
+In case the settings should be accessible to other experiments, they can be
+saved in a different location.  For this, select @samp{Tools} in the top level
+menu bar.  From there, the @samp{Export} feature can be used to select where
+the preferences need to be stored.  Several choices for the location are
+supported.
+Earlier saved preferences may be imported through the @samp{Import} feature.
+
+The initial screen is meant to provide a quick overview and point at the
+first possible area(s) of interest.  From there, further exploration is
+probably warranted.
+
+@c -- A new node --------------------------------------------------------------
+@node    Create an Experiment
+@chapter Create an Experiment
+@c ----------------------------------------------------------------------------
+@cindex Create an experiment
+
+In many cases, the @command{gprofng collect app} tool will be used to generate
+the performance data, but it is also
+possible to set up an experiment and execute it from within the GUI.
+To access this feature, select the @samp{Profile Application @dots{}}
+menu item under the top level @samp{File} menu.
+This opens a separate window that is used to define and run the experiment.
+
+The first tab titled @samp{General} is used to specify the application to be
+profiled, options (if any), and environment variables.  Below this, the
+details of the experiment directory, like the name, need to be set.  The
+@samp{Preview command} field shows the generated command.
+
+The second tab (@samp{Data to Collect}) is used to define what kind of data
+needs to be collected.  In this window, click on the @samp{Run} button to
+start the program and the performance data collection process.
+
+The third tab is titled @samp{Output}.  It displays the output from the data
+collection process in the top window, and the program output in the window
+below.
+
+@c -- A new node --------------------------------------------------------------
+@node    The Default Views
+@chapter The Default Views
+@c ----------------------------------------------------------------------------
+@cindex Default views
+
+Many views into the performance data are available.  The panel on the lefthand
+side shows a selection.  This list can be managed by clicking on the
+@samp{More @dots{}} entry at the bottom.  There, additional views may be
+enabled, or existing views may be removed from the current list.
+
+@noindent
+Note that adding a view is persistent.  It will stay there, until it has
+been deselected through the checkbox in the corresponding entry in the
+@samp{More @dots{}} view.
+
+@noindent
+In this chapter we list and briefly describe the default set of views.
+
+@c -- A new node --------------------------------------------------------------
+@node    Callers-Callees
+@section Callers-Callees
+@c ----------------------------------------------------------------------------
+@cindex Callers-callees
+
+This view shows the calling relationships between the functions executed,
+along with the performance metrics.
+
+The selected function is shown in the center panel.  The function(s) in the
+panel above
+(the @samp{callers}) are those that call the target function.  The ones in
+the panel below
+(the @samp{callees}), are called by this function.
+On the righthand side, the @samp{Selection Details} window displays more
+details of the function selected.
+
+@c -- A new node --------------------------------------------------------------
+@node    Call Tree
+@section Call Tree
+@c ----------------------------------------------------------------------------
+@cindex Call tree
+
+This view displays a dynamic call graph of the program as a tree.  It is
+useful to see the details of branches in the call tree
+that have the greatest impact on the performance.
+
+Each function call is shown as a node that can be expanded, or collapsed, by
+clicking on the key-like icon to the left of the node.
+An expanded function node shows all the function calls made by the function,
+plus performance metrics for those function calls.
+@IndexSubentry{Call Tree, Selection details}
+When a function is selected, the @emph{Selection Details} window displays
+the metrics for the function call and its callees.
+The percentages given for attributed metrics are the percentages of the total
+program metrics.  The default root of the tree is @code{<Total>}, which is a
+pseudo function that represents 100% of the performance metrics of all the
+functions executed.
+
+To easily find the branch that is consuming the most time, right-click any
+@IndexSubentry{Call Tree, Expand hottest branch}
+node and in the pulldown menu, select @samp{Expand Hottest Branch}.
+@IndexSubentry{Call Tree, Apply filters}
+In this menu, predefined filters are available to narrow down the view.
+
+@c -- A new node --------------------------------------------------------------
+@node    Disassembly
+@section Disassembly
+@c ----------------------------------------------------------------------------
+@cindex Disassembly
+
+The instructions for the selected function are shown.  The metrics that have
+been measured are displayed to the left.  The source line number where an
+instruction originates from is shown in square brackets.
+
+@c -- A new node --------------------------------------------------------------
+@node    Experiments
+@section Experiments
+@c ----------------------------------------------------------------------------
+@cindex Experiments
+
+This view displays more details on the experiment(s) and the load objects
+that have been used.
+
+For each experiment, a @samp{Notes} and @samp{Info} section are shown.  The
+@samp{Notes} section allows text to be added, or modified.  This may be used
+to annotate the experiment.
+
+Note that such comments can also be added by using the @code{-C} option
+on the @CollectApp{} tool.
+
+@c -- A new node --------------------------------------------------------------
+@node    Flame Graph
+@section Flame Graph
+@c ----------------------------------------------------------------------------
+@cindex Flame graph
+
+The flame graph is a compact graphical representation of the call tree.  The
+call stacks are organized vertically.  Frames
+include the name a function and the width of the frame is a relative measure
+of the inclusive CPU time for that function.
+Just as with the call tree, right-clicking on a frame, shows a pulldown menu
+with filters and navigation controls.
+The zoom function at the top may be used to zoom in, or out.
+
+@c -- A new node --------------------------------------------------------------
+@node    Function View
+@section Function View
+@c ----------------------------------------------------------------------------
+@cindex Function view
+
+@IndexSubentry{Function View, Function overview}
+One common view to explore is the function overview.  By selecting the
+@samp{Functions} feature, a list with the functions that have been executed,
+as well as the metrics that have been recorded, is displayed.
+
+By default, the exclusive and inclusive CPU times are displayed, both as a
+number and a percentage.  If hardware events have been collected, these will
+be shown as well.  The data is sorted with respect to the exclusive
+timings.  By clicking on a different column, the data is sorted according
+to that metric.
+
+@IndexSubentry{Function View, More details}
+Most likely more details are needed.  To see more details for a function,
+select the function name shown under column @samp{Name}.  This will show
+several characteristics of the function, including the metrics, in a
+window to the right.
+
+@IndexSubentry{Function View, Source information}
+By double clicking a function name, control is transferred and the view
+changes to display the source lines of the function, annotated with the
+performance metrics that are shown to the right.  The most expensive
+source lines are highlighted.  Colored markers to the right indicate
+where the expensive lines are.  By clicking on one of those, the
+display is changed to show the source code fragment with the target
+line included.
+
+This action automatically adds the @emph{Source} view to the
+list in the righthand side panel.  This is a persistent change.  A next
+time the same experiment is loaded, this view is included in the list.
+
+The source view can also be selected by clicking on @emph{Source/Disassembly}
+in the panel on the lefthand side.  This will show a split window with the
+source code at the top and the disassembly with the instructions underneath.
+In both windows the source lines and instructions are annotated with the
+performance metric(s).
+
+@c -- A new node --------------------------------------------------------------
+@node    Processes
+@section Processes
+@c ----------------------------------------------------------------------------
+@cindex Processes
+
+This view shows a list of processes that were created by the application,
+along with their metrics.
+In this view, it is easy to find those processes that used the most resources.
+Filters may be used to select a particular set of processes.  This selection
+is used in other views.
+
+The processes are represented by process ID (PID) numbers and show the Total
+CPU time metric by default.
+Other metrics might also be displayed if the metrics are present in the loaded
+experiment(s).
+If other metrics have been selected in the @samp{Overview} view, or by using
+the @samp{Settings} dialog, those metrics are also displayed.
+
+@c -- A new node --------------------------------------------------------------
+@node    Source/Disassembly
+@section Source/Disassembly
+@c ----------------------------------------------------------------------------
+@cindex Source/disassembly
+
+This shows two windows, each with their own scrollbar.  The top window
+shows the source code, annotated with the values for the metrics selected.
+The window below lists the instructions with the metrics to the left.
+In both cases, the expensive parts are highlighted.
+
+@c -- A new node --------------------------------------------------------------
+@node    Threads
+@section Threads
+@c ----------------------------------------------------------------------------
+@cindex Threads
+
+This view shows a list of the threads that have been created together with
+their metrics.  The threads are represented by a process plus thread pair and
+show the Total CPU time. 
+Other metrics might also be displayed if the metrics are present in
+the loaded experiments.
+The filter button may be used to filter the data shown.
+
+@c -- A new node --------------------------------------------------------------
+@node    Timeline
+@section Timeline
+@c ----------------------------------------------------------------------------
+@cindex Timeline
+
+The timeline view is shown by selecting @samp{Timeline} in the panel on the
+lefthandside.  This displays the color coded dynamic behavior of the
+application as a function of time.
+
+@c -- A new node --------------------------------------------------------------
+@node       The Default View
+@subsection The Default View
+@c ----------------------------------------------------------------------------
+
+The top line shows a color coded representation of the operating system
+(or OS for short).
+For example, a bright green color means the OS is in user mode.
+This data
+is sampled every second and each block represents one second of execution.
+By clicking on such a block in the top level bar, a legend is shown, plus
+a summary with the metrics and states for the selected block. 
+
+The horizontal bar with the OS overview is followed by a bar for each thread
+that has been created when the program was running.  Every function in the
+application has been assigned a
+unique color.  What is shown in these bars is the color coded
+representation of the dynamic behaviour of the application.  These 
+vertical call stacks show all the functions that were executed by the
+top level function.
+In case no
+colors are shown
+for a period of time, it means that the thread was not active during that
+period.
+
+By clicking anywhere in the area with the horizontal bars, a point in time
+is selected.  On the righthand side, details at this point are displayed.
+For example, if a thread was selected, the thread and CPU IDs are displayed.
+Below this information, the call stack is shown.  Double clicking on a
+function in this list transfers the view to the source level view.
+To return to the timeline, click on the green arrow in the @samp{Views} 
+tab in the panel on the left hand side.
+
+For a given point in time selected, the orange arrows shown at the top
+change the view to go to the next, or previous thread, or to select the
+next, or previous point in time.
+
+@c -- A new node --------------------------------------------------------------
+@node       More Details
+@subsection More Details
+@c ----------------------------------------------------------------------------
+
+While the default view gives a good first impression of the behavior of the
+application, often more details are needed.
+
+Through the control part shown in the bar just above the timelines, it is
+possible to zoom in, or out, in both the vertical, as well as the horizontal
+direction.
+Next to the zoom controls there are two icons to undo or redo
+a zoom action.  Repeated selection of these functions allows the view to
+be rolled back, or forward.
+
+@IndexSubentry{Timeline, Call stack depth}
+@IndexSubentry{Timeline, Vertical zoom}
+The vertical zoom increases the depth of the call stack.  By default it is
+set to a specific limit.  This may cause the call stack(s) to be truncated.
+By increasing the vertical zoom, more of the call stack is shown.
+@IndexSubentry{Timeline, Horizontal zoom}
+The horizontal zoom increases the space between the samples, up to the point
+that the individual samples are shown.  This allows for a very detailed
+analysis of the runtime behavior.
+
+@IndexSubentry{Timeline, Select time window}
+Another way to see more details is to select a window of time.  Position
+the cursor on the bar titled @samp{Time(sec)}.  This bar shows the elapsed
+time, starting at zero.  Select a region by selecting a range with the cursor
+and press return on the keyboard.  This displays the selected region.
+
+@c -- A new node --------------------------------------------------------------
+@node       Customization
+@subsection Customization
+@c ----------------------------------------------------------------------------
+
+@IndexSubentry{Timeline, CPU view}
+@IndexSubentry{Timeline, LWP view}
+@IndexSubentry{Timeline, Process view}
+By default the horizontal bars in the main display are
+thread based.  To change this, use the pull down menu labelled
+@emph{Group Data by} to select @emph{LWP}, @emph{CPU}, or @emph{Process}
+instead.
+For example, by
+selecting @samp{CPU}, the view is adjusted to show which CPU(s) have been
+used.
+
+@IndexSubentry{Timeline, Change stack colors}
+Another feature that can be customized are the colors used for the call
+stacks.
+The top bar has an icon with three small colored circles that opens a new
+window titled @samp{Function Colors}.
+This window allows to change the colors of selected, or all of the,
+functions.
+
+One use for this is to select a light color, gray say, for all functions and
+then select specific colors for the function(s) of interest.  In this way,
+it is often easier to see how the most time consuming functions behave over
+time.
+
+@c -- A new node --------------------------------------------------------------
+@node       Filters
+@subsection Filters
+@c ----------------------------------------------------------------------------
+
+@IndexSubentry{Timeline, Filters}
+Filters provide a way to focus on a particular area of interest.  For example,
+by selecting one or more threads, or to restrict the view to a specific window
+in time, or a combination of these two.
+
+The top level @samp{Tools} menu includes an entry for filters.  Alternatively,
+the icon of a funnel can be used to access the filter part directly.
+Several filters have been preprogrammed and these can be used repeatedly to
+combine the various filters.
+
+@IndexSubentry{Timeline, Customize filters}
+Use entry @samp{Additional Filters} to go to @samp{Advanced Custom Filter}.
+Under this menu, completely customized filters can be defined and applied.
+
+Note that a filter action can be undone and existing filters can be removed.
+
+@c -- A new node --------------------------------------------------------------
+@node    More @dots{}
+@section More @dots{}
+@c ----------------------------------------------------------------------------
+
+Several other views are available.  Through this view, they can be enabled,
+or already visible views may be disabled.
+@ifset UPSTREAM
+The choices available are documented in the next chapter.
+@end ifset
+
+@ifset UPSTREAM
+@include gp-gui-more.texi
+@end ifset
+
+@c -- An appendix -------------------------------------------------------------
+@node     The gprofng GUI Man Page
+@appendix The gprofng GUI Man Page
+@c ----------------------------------------------------------------------------
+
+@include gp-display-gui.texi
+
+@ifnothtml
+@node       Index
+@unnumbered Index
+@printindex cp
+@end ifnothtml
+
+@bye
