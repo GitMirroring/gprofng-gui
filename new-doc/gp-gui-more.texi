@@ -16,9 +16,9 @@ This view shows a list of CPUs that have been used while executing the
 application.  This is shown along with the metrics that have been enabled
 for the data collection.
 
-The CPUs are represented by a CPU number. By default, the @samp{Total CPU time}
-is shown.  Other metrics might also be displayed by default if the metrics are
-present in the loaded experiments.
+The CPUs are represented by a CPU number.  By default, the
+@samp{Total CPU time} is shown.  Other metrics might also be displayed by
+default if the metrics are present in the loaded experiments.
 Filters may be applied to the data shown.
 
 @c -- A new node --------------------------------------------------------------
@@ -30,17 +30,17 @@ Filters may be applied to the data shown.
 @IndexSubentry{Tracing experiments, I/O}
 
 This view is available for @samp{Heap Tracing}, and @samp{I/O Tracing}
-experiments. They contain data that has a size element, such as the number of
-bytes.  
+experiments.  They contain data that has a size element, such as the number of
+bytes.
 
 The data is organized into ranges of data sizes.  The metrics for the events
 whose data falls into a given range are shown.  Data without a size element is
 attributed to data size 0.
 
-This view can be used to filter the data. For example, in an experiment that
+This view can be used to filter the data.  For example, in an experiment that
 contains heap tracing data, you could select a size range line that has high
 metrics for @samp{Bytes Leaked} and add the filter
-@samp{Include only events with selected items}. 
+@samp{Include only events with selected items}.
 In other data views, the data is then filtered to only show events that
 produced memory leaks of the size range that was selected.
 
@@ -54,24 +54,24 @@ produced memory leaks of the size range that was selected.
 @IndexSubentry{Tracing experiments, Synchronization}
 
 This view is available for @samp{Heap Tracing}, @samp{I/O Tracing}, and
-@samp{Synchronization Tracing} experiments. They contain data that has a
+@samp{Synchronization Tracing} experiments.  They contain data that has a
 duration.
 
 The data is organized into ranges of the duration time.  The metrics for the
 events whose data falls into each range of duration time are shown.
 
 The duration of the function call is recorded for I/O and Synchronization
-tracing. For heap tracing, the duration is the time between the allocation and
-release of memory.
+tracing.  For heap tracing, the duration is the time between the allocation
+and release of memory.
 Data without a duration element is attributed to duration 0.
 
-This view may be used to filter the data. For example, in an experiment
+This view may be used to filter the data.  For example, in an experiment
 that contains heap tracing data, you could select a duration range line that
 has high metrics for @samp{Bytes Allocated} and add the filter
 @samp{Include only events with selected items}.
 In other data views, the data is then filtered to show only events whose
 duration matched the range that was selected.  This might reveal memory
-allocations that have a longer than expected duration. 
+allocations that have a longer than expected duration.
 
 @c -- A new node --------------------------------------------------------------
 @node    Experiment IDs
@@ -80,7 +80,7 @@ allocations that have a longer than expected duration.
 @IndexSubentry{Views, Experiment IDs}
 
 This view shows a list of processes that were created by the application,
-along with its metrics. The @samp{IDs} are represented by process ID
+along with its metrics.  The @samp{IDs} are represented by process ID
 (@samp{PID}) numbers and show the @samp{Total CPU time} metric by default.
 
 Other metrics might also be displayed if the metrics are present in the
@@ -112,7 +112,7 @@ Source lines are labeled with the function from which they came, plus the line
 number and source file name.
 
 Selecting a line shows all the metrics for a given line in the
-@samp{Selection Details} tab. Selecting the @samp{Source} or
+@samp{Selection Details} tab.  Selecting the @samp{Source} or
 @samp{Disassembly} view after selecting a line, positions the display at
 the appropriate line.
 
@@ -121,7 +121,7 @@ file for the function is not known, all of the function's Program Counters
 (@samp{PCs}) appear aggregated into a single entry for the functions.
 
 PCs from functions that are from load objects whose functions are hidden,
-appear aggregated as a single entry for the load object. 
+appear aggregated as a single entry for the load object.
 
 @c -- A new node --------------------------------------------------------------
 @node    PCs
@@ -170,9 +170,9 @@ This view shows each second of the program run that was captured in the
 experiment, along with metrics collected in that second.
 
 The @samp{Seconds} view lists the seconds of execution with the
-@samp{Total CPU time} by default. Other metrics might also be displayed if the
-metrics are present in the loaded experiments.
-If other metrics have been selected in the @samp{Overview} view,  or by
+@samp{Total CPU time} by default.  Other metrics might also be displayed if
+the metrics are present in the loaded experiments.
+If other metrics have been selected in the @samp{Overview} view, or by
 using the @samp{Settings} dialog, those metrics are also displayed.
 Filters may be applied to the data shown.
 
@@ -186,11 +186,12 @@ the interval cannot be changed.
 @c ----------------------------------------------------------------------------
 @IndexSubentry{Views, Source}
 
-If the source code is available, this view shows the source lines of the 
-selected function, annotated with performance metrics to the left of the lines.
+If the source code is available, this view shows the source lines of the
+selected function, annotated with performance metrics to the left of the
+lines.
 
 High metrics are highlighted in yellow to indicate lines that are expensive
-regarding the metric(s) used. For each of such lines, an orange navigation
+regarding the metric(s) used.  For each of such lines, an orange navigation
 marker is shown in a margin next to the scrollbar on the right.
 Non-zero metrics that are below the threshold are not highlighted, but they
 are flagged with grey navigation markers.
@@ -198,7 +199,7 @@ The threshold for highlighting metrics can be set in the
 @samp{Settings dialog box}, or in the @samp{Source/Disassembly} view.
 
 To quickly navigate to source lines with metrics, click the yellow markers in
-the right margin to jump to the lines with metrics. To jump to the next line
+the right margin to jump to the lines with metrics.  To jump to the next line
 with metrics, right-click the metrics themselves and select an option such as
 @samp{Next Hot Line}, or @samp{Next Non-Zero Metric Line}.
 
@@ -213,17 +214,17 @@ to browse to the source file, or type the path to the source, or browse to it.
 The source code is then displayed from the new location.
 
 Optionally, @samp{Archive Source Files Inside Experiment} can be selected to
-copy the source files into the experiment. 
+copy the source files into the experiment.
 
 When double clicking on a function in the @samp{Functions view}, the source
 view is opened.  The source file displayed is the default source context
 for that function.
 @cindex Default source context
 The default source context of a function is the file
-containing the function's first instruction. For example, for C code
+containing the function's first instruction.  For example, for C code
 this is the
-function's opening brace. Immediately following the first instruction,
-the annotated source file adds an index line for the function. The source
+function's opening brace.  Immediately following the first instruction,
+the annotated source file adds an index line for the function.  The source
 window displays index lines as text in red italics within angle brackets
 in the form: @code{<Function: f_name>}.
 
@@ -231,7 +232,7 @@ in the form: @code{<Function: f_name>}.
 A function might have an alternate source context, which is another file
 that contains instructions attributed to the function.  Such instructions
 might come from include files, or from other functions inlined into the
-selected function. If there are any alternate source contexts,
+selected function.  If there are any alternate source contexts,
 the beginning of the default source context includes a list of extended
 index lines that indicate where the alternate source contexts are located:
 @code{<Function: f, instructions from source file src.h>}.
