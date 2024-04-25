@@ -41,7 +41,7 @@ import javax.swing.JPanel;
 
 public class WelcomeInnerPanel extends javax.swing.JPanel {
 
-  private final int MOST_RECENT_EXP_LIST_SIZE = 8;
+  private final int MOST_RECENT_EXP_LIST_SIZE = 7;
   private static final Font font12 = new JLabel().getFont().deriveFont(12f);
   private static final Font bold12Font = font12.deriveFont(Font.BOLD);
   private static final Font plain12Font = font12.deriveFont(Font.PLAIN);
@@ -89,7 +89,7 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
       connectButton.setEnabled(false);
     } else {
       setConnected(Analyzer.getInstance().isConnected());
-      connectButton.setEnabled(false);
+      connectButton.setEnabled(true);
     }
   }
 
@@ -193,7 +193,7 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
     gridBagConstraints.gridy = 1;
     gridBagConstraints.gridwidth = GridBagConstraints.REMAINDER;
     gridBagConstraints.anchor = GridBagConstraints.NORTHWEST;
-    gridBagConstraints.insets = new Insets(50, 75, 0, 0);
+    gridBagConstraints.insets = new Insets(20, 75, 0, 0);
     foregroundPanel.add(label3, gridBagConstraints);
 
     leftPanel = new JPanel();
@@ -257,8 +257,8 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
       openRecentExperimentButton = addActionButton(panel, gridy++, buttonText, buttonTT, null);
       if (Analyzer.getInstance().isConnected()) {
         recentExperimentsButtons = new ArrayList<WelcomeButton>();
-        for (ExperimentPickListElement experimentElement : recentExperiments) {
-          String displayName = AnUtility.basename(experimentElement.getPath());
+        for (ExperimentPickListElement experimentElement : recentExperiments) {  
+	  String displayName = AnUtility.basename(experimentElement.getPath());
           int length = displayName.length();
           if (length > 25) {
             displayName = displayName.substring(0, 16) + "..." + displayName.substring(length - 7);
@@ -278,6 +278,13 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
     compareExperimentsButton =
         addActionButton(panel, gridy++, action.getTextNoDots(), action.getTooltipText(), action);
 
+    addSpace(panel, 14, gridy++);
+	
+    addSectionTitleLabel(panel, AnLocale.getString("Remote"), gridy++);
+    action = AnWindow.getInstance().getConnectAction();
+    connectButton =
+        addActionButton(panel, gridy++, action.getTextNoDots(), action.getTooltipText(), action);
+
     addButtomFill(panel, gridy++);
     addRightFill(panel);
   }
@@ -286,12 +293,16 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
     AnAction action;
     int gridy = 0;
 
+    /*
     addSectionTitleLabel(panel, AnLocale.getString("Remote"), gridy++);
     action = AnWindow.getInstance().getConnectAction();
     connectButton =
         addActionButton(panel, gridy++, action.getTextNoDots(), action.getTooltipText(), action);
+    */
 
     addSpace(panel, 14, gridy++);
+
+    /*
     addSectionTitleLabel(panel, AnLocale.getString("Learn More"), gridy++);
 
     action = AnWindow.getInstance().getHelpAnalyzerAction();
@@ -300,7 +311,7 @@ public class WelcomeInnerPanel extends javax.swing.JPanel {
     addActionButton(panel, gridy++, action.getTextNoDots(), action.getTooltipText(), action);
     action = AnWindow.getInstance().getHelpInformationMapAction();
     addActionButton(panel, gridy++, action.getTextNoDots(), action.getTooltipText(), action);
-
+    */
     addButtomFill(panel, gridy++);
   }
 

@@ -228,7 +228,7 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
     ConnectionProperties connectionProperties =
         UserPref.getInstance().getConnectionPropertiesMap().get(hostName);
     String empty = "";
-    if (connectionProperties != null) {
+    if (connectionProperties != null) {       
       String path = connectionProperties.getPath();
       if (path != null && path.length() > 0) {
         solstudioPathTextField.setText(path);
@@ -240,7 +240,8 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
       if (userName != null && userName.length() > 0) {
         usernameTextField.setText(userName);
       } else {
-        usernameTextField.setText(empty);
+        // usernameTextField.setText(empty);
+	usernameTextField.setText(AnUtility.getenv("USER"));
       }
 
       if (hostName.equals(local_host) || hostName.length() == 0) {
@@ -251,13 +252,12 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
     } else {
       String lastPath = solstudioPathTextField.getText();
       if (hostName.equals(local_host) || hostName.length() == 0) {
-        solstudioPathTextField.setText(
-            getDefaultSolStudioPath()); // Default path (same as local path)
+        solstudioPathTextField.setText("/usr/bin");
         setAuthentications(null);
       } else {
-        if (getDefaultSolStudioPath().equals(lastPath)) {
-          solstudioPathTextField.setText(empty);
-        }
+        // if (getDefaultSolStudioPath().equals(lastPath)) {
+        //   solstudioPathTextField.setText(empty);
+        // }
         setAuthentications(UserPref.getDefaultAuthentications());
       }
     }
@@ -318,7 +318,7 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
         path = path.trim();
       }
       if ((path == null) || (path.length() < 1)) {
-        return (AnLocale.getString("Error: Installation Path is not specified."));
+        return (AnLocale.getString("Error: remote gprofng path is not specified."));
       }
       if (!path.endsWith("gp-display-text")) {
         if (path.endsWith("bin") || path.endsWith("bin/")) {
@@ -328,13 +328,13 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
         }
       }
       String s = m_window.getAnalyzer().createNewIPC(this, host, un, p, path, connectionProperties);
-      // usernameTextField.setText("");
+      // usernameTextField.setText(un);
       passwordField.setText("");
       if (s != null) {
         return (s);
       }
     } catch (Exception e) {
-      return ("Exception during connectiing."); // Cancel
+      return ("Exception during connecting."); // Cancel
     }
     return null; // Successfully connected
   }
