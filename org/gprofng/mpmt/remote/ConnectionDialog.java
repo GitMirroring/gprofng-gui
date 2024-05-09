@@ -303,7 +303,7 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
         host = host.trim();
       }
       if ((host == null) || (host.length() < 1)) {
-        return (AnLocale.getString("Error: Remote Host Name is not specified."));
+        return AnLocale.getString("Error: Remote Host Name is not specified.");
       }
       String un = usernameTextField.getText();
       if (un != null) {
@@ -318,7 +318,7 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
         path = path.trim();
       }
       if ((path == null) || (path.length() < 1)) {
-        return (AnLocale.getString("Error: remote gprofng path is not specified."));
+        return AnLocale.getString("Error: remote gprofng path is not specified.");
       }
       if (!path.endsWith("gp-display-text")) {
         if (path.endsWith("bin") || path.endsWith("bin/")) {
@@ -328,13 +328,12 @@ public final class ConnectionDialog extends AnDialog implements ItemListener {
         }
       }
       String s = m_window.getAnalyzer().createNewIPC(this, host, un, p, path, connectionProperties);
-      // usernameTextField.setText(un);
       passwordField.setText("");
       if (s != null) {
-        return (s);
+        return s;
       }
     } catch (Exception e) {
-      return ("Exception during connecting."); // Cancel
+      return "Exception during connecting."; // Cancel
     }
     return null; // Successfully connected
   }
