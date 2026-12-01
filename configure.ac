@@ -13,7 +13,7 @@ dnl
 dnl You should have received a copy of the GNU General Public License
 dnl along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-AC_INIT([gprofng-gui], 2.2)
+AC_INIT([gprofng-gui],[2.2])
 AM_INIT_AUTOMAKE
 AC_PROG_CC
 AC_CHECK_PROGS([JAVA],[java],[no])
@@ -23,18 +23,18 @@ AC_CONFIG_FILES(Makefile)
 AM_MAINTAINER_MODE
 
 if test "x$JAVA" = "xno"; then
-   AC_ERROR([java is needed to build gprofng-gui.
-Please install the JRE.])
+   AC_MSG_ERROR(java is needed to build gprofng-gui.
+Please install the JRE.)
 fi
 
 if test "x$JAVAC" = "xno"; then
-   AC_ERROR([A java compiler is needed to build gprofng-gui.
-Please install the JDK.])
+   AC_MSG_ERROR(A java compiler is needed to build gprofng-gui.
+Please install the JDK.)
 fi
 
 if test "x$JAR" = "xno"; then
-   AC_ERROR([JAR is needed to buidl gprofng-guil.
-Please install the JDK.])
+   AC_MSG_ERROR(JAR is needed to buidl gprofng-guil.
+Please install the JDK.)
 fi
 
 AC_CANONICAL_HOST
