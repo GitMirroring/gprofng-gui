@@ -719,6 +719,7 @@ install-exec-local-linux: $(DesktopLauncher) $(PNG_FILES)
 	$(AM_V_at)rm -f $(DESTDIR)$(bindir)/gp-display-gui
 	$(AM_V_at)ln -s gprofng-display-gui $(DESTDIR)$(bindir)/gp-display-gui
 	$(AM_V_at)$(mkinstalldirs) $(DESTDIR)$(man1dir)
+	$(AM_V_at)rm -f $(DESTDIR)$(man1dir)/gp-display-gui.1
 	$(AM_V_at)ln -s gprofng-display-gui.1 $(DESTDIR)$(man1dir)/gp-display-gui.1
 
 install-exec-local-windows install-exec-local-osx:
