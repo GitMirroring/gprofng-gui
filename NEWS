@@ -7,6 +7,9 @@ See the manual for detailed information.
   are permitted in any medium without royalty provided the copyright
   notice and this notice are preserved.
 
+ Version 2.3 (December 2026)
+- Build system related fixes.
+
  Version 2.2 (August 2025)
 - Fixed build with recent versions of the JDK.
 
